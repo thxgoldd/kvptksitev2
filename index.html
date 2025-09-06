@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>КВПТК — Тестирование</title>
+  <link rel="stylesheet" href="KVPTKstyle.css" />
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.19.1/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Firebase -->
+  <script type="module" src="firebase-init.js"></script>
+
+</head>
+<body>
+  <header>
+    <h1>КВПТК</h1>
+    <h2>Карагандинский Высший Политехнический Колледж</h2>
+  </header>
+
+  <main>
+    <section id="login-section" class="card">
+      <h3>Вход</h3>
+      <input id="login-username" placeholder="Логин">
+      <input id="login-password" type="password" placeholder="Пароль">
+      <button onclick="loginUser()">Войти</button>
+      <p>Нет аккаунта? <a href="#" onclick="showRegister()">Зарегистрироваться</a></p>
+    </section>
+
+    <section id="register-section" class="card hidden">
+      <h3>Регистрация</h3>
+      <input id="reg-username" placeholder="Логин">
+      <input id="reg-password" type="password" placeholder="Пароль">
+      <input id="reg-group" placeholder="Группа (напр. ИС-21)">
+      <input id="reg-admin-code" placeholder="Код преподавателя (если есть)">
+      <button onclick="registerUser()">Зарегистрироваться</button>
+      <p>Уже есть аккаунт? <a href="#" onclick="showLogin()">Войти</a></p>
+    </section>
+
+    <section id="admin-section" class="card hidden">
+      <h3>Админ-панель — Редактор вопросов</h3>
+
+      <div class="editor">
+        <label>Текст вопроса (поддерживается LaTeX)</label>
+        <textarea id="q-text" placeholder="Например: \\(\\frac{1}{2}+\\frac{3}{4}\\)"></textarea>
+        <label>Картинка (опционально)</label>
+        <input type="file" id="q-image" accept="image/*">
+        <div id="options-editor">
+          <label>Варианты ответов (2–6)</label>
+          <div id="opts-list"></div>
+          <button onclick="addOption()">Добавить вариант</button>
+        </div>
+        <div class="row">
+          <label>Правильный вариант (1-based)</label>
+          <input id="q-correct" type="number" min="1" max="6" value="1">
+          <label><input id="q-shuffle" type="checkbox"> Перемешивать варианты</label>
+        </div>
+        <div class="row">
+          <button onclick="saveQuestion()">Сохранить вопрос</button>
+          <button onclick="clearEditor()">Очистить</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row">
+        <label>Импорт / Экспорт вопросов (JSON)</label>
+        <input type="file" id="import-q-file" accept="application/json">
+        <button onclick="importQuestionsFromFile()">Импортировать JSON</button>
+        <button onclick="exportQuestionsToFile()">Экспортировать JSON</button>
+      </div>
+
+      <h4>Список вопросов (максимум 50)</h4>
+      <div id="questions-list"></div>
+      <div class="row">
+        <button onclick="clearAllQuestions()">Удалить все вопросы</button>
+      </div>
+
+      <hr>
+      <label>Время теста:</label>
+      <select id="test-time">
+        <option value="3600">1 час</option>
+        <option value="5400">1.5 часа</option>
+        <option value="7200">2 часа</option>
+        <option value="10800">3 часа</option>
+      </select>
+      <button onclick="saveTestTime()">Сохранить</button>
+
+      <hr>
+      <h4>Результаты студентов</h4>
+      <div id="results-list"></div>
+      <div class="row">
+        <button onclick="exportResultsXLSX()">Экспорт в Excel (.xlsx)</button>
+        <button onclick="clearResults()">Очистить результаты</button>
+      </div>
+
+      <hr>
+      <button onclick="logoutUser()">Выйти</button>
+    </section>
+
+    <section id="test-section" class="card hidden">
+      <div class="test-top">
+        <div><b id="user-info"></b></div>
+        <div>Осталось: <span id="timer">--:--:--</span></div>
+        <div><button onclick="logoutUser()">Выйти</button></div>
+      </div>
+
+      <div class="test-body">
+        <div id="question-area"></div>
+        <aside id="nav-panel"></aside>
+      </div>
+
+      <div style="text-align:center;margin-top:12px;">
+        <button onclick="finishTest()">Завершить тест</button>
+      </div>
+    </section>
+
+    <section id="result-section" class="card hidden">
+      <h3>Результат</h3>
+      <p id="result-text"></p>
+      <button onclick="logoutUser()">Выйти</button>
+    </section>
+  </main>
+
+  <script type="module" src="KVPTKwork.js"></script>
+</body>
+</html>
